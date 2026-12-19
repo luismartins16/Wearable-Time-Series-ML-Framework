@@ -1,0 +1,12 @@
+schema_version: "1.0"
+variant_name: cnn_baseline
+architecture: custom_cnn
+description: Academic CNN baseline with three convolutional stages (64, 128, 256), kernel size 3.
+is_baseline: true
+reference_variant: null
+changed_factor: null
+parameters:
+  hidden_channels: [64, 128, 256]
+  kernel_sizes: [3, 3, 3]
+  pooling: [true, true]
+  classification_hidden_sizes: [64]

@@ -1,0 +1,29 @@
+data:
+  format: uci_har
+  path: ../data/UCI HAR Dataset
+  hz: 50
+  sensors:
+    acceleration: [body_acc_x, body_acc_y, body_acc_z]
+    rotation: [body_gyro_x, body_gyro_y, body_gyro_z]
+  classes: [walking, upstairs, downstairs, sitting, standing, lying]
+  label_map:
+    '1': walking
+    '2': upstairs
+    '3': downstairs
+    '4': sitting
+    '5': standing
+    '6': lying
+validation:
+  method: grouped
+  folds: 3
+grid:
+  architecture: [custom_cnn, custom_bilstm]
+  window: [128]
+  stride: [128]
+  batch: [64]
+  lr: [0.001]
+epochs: 10
+patience: 3
+ablations:
+  acceleration_only: [acceleration]
+  rotation_only: [rotation]

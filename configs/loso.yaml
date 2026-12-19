@@ -1,0 +1,24 @@
+# Alternative task on the exact same synthetic CSV. One sensor and two classes.
+data:
+  format: csv
+  path: ../data/synthetic.csv
+  hz: 40
+  sensors:
+    acceleration: [ax, ay, az]
+  classes: [rest, motion]
+  label_map:
+    periodic: motion
+    burst: motion
+validation:
+  method: loso
+grid:
+  architecture: [custom_cnn]
+  window: [48]
+  stride: [24]
+  batch: [32]
+  balance: [weighted]
+  normalization: [minmax]
+epochs: 2
+label_policy: strict_pure
+variants:
+  custom_cnn: models/variants/cnn_baseline.yaml

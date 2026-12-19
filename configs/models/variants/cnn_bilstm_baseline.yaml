@@ -1,0 +1,17 @@
+schema_version: "1.0"
+variant_name: cnn_bilstm_baseline
+architecture: cnn_bilstm
+description: Academic CNN-BiLSTM baseline using convolutional and recurrent feature concatenation.
+is_baseline: true
+reference_variant: null
+changed_factor: null
+parameters:
+  cnn_hidden_channels: [64, 128, 256]
+  cnn_kernel_sizes: [3, 3, 3]
+  cnn_pooling: [true, true]
+  recurrent_hidden_sizes: [64, 128]
+  recurrent_num_layers: [1, 1]
+  classification_hidden_sizes: [64]
+  bidirectional: true
+  fusion_method: concat
+  output_dropout: 0.5

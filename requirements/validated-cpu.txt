@@ -1,0 +1,11 @@
+# Direct dependency constraints for the reference CPU environment (Python 3.12).
+# Install from the repository root with pip install -c requirements/validated-cpu.txt ".[test]"
+torch==2.8.0
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.13.1
+matplotlib==3.9.4
+captum==0.8.0
+pyyaml==6.0.3
+pydantic==2.14.4
+pytest==8.4.2

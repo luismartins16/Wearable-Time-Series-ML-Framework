@@ -1,0 +1,27 @@
+data:
+  format: csv
+  path: ../data/synthetic.csv
+  hz: 40
+  sensors:
+    acceleration: [ax, ay, az]
+    rotation: [gx, gy, gz]
+  magnitudes: [acceleration, rotation]
+  classes: [rest, periodic, burst]
+  lowpass_hz: 12
+  excluded_labels: ['-1']
+validation:
+  method: grouped
+  folds: 2
+  holdout_sites: [lab_d]
+grid:
+  architecture: [custom_cnn, cnn_bilstm]
+  window: [48]
+  overlap: [0.5]
+  batch: [32]
+  lr: [0.001]
+  normalization: [standard]
+epochs: 2
+bootstrap: 200
+ablations:
+  acceleration_only: [acceleration]
+  rotation_only: [rotation]

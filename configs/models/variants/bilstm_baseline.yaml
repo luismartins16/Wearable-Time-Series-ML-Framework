@@ -1,0 +1,13 @@
+schema_version: "1.0"
+variant_name: bilstm_baseline
+architecture: custom_bilstm
+description: Academic BiLSTM baseline with two recurrent blocks (64, 128).
+is_baseline: true
+reference_variant: null
+changed_factor: null
+parameters:
+  hidden_sizes: [64, 128]
+  num_layers: [1, 1]
+  classification_hidden_sizes: [64]
+  bidirectional: true
+  pooling: true

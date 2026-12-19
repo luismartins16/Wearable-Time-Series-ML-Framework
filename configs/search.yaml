@@ -1,0 +1,30 @@
+data:
+  format: csv
+  path: ../data/synthetic.csv
+  hz: 40
+  sensors:
+    acceleration: [ax, ay, az]
+    rotation: [gx, gy, gz]
+  magnitudes: [acceleration, rotation]
+  classes: [rest, periodic, burst]
+  lowpass_hz: 12
+  excluded_labels: ['-1']
+validation:
+  method: loio
+  holdout_sites: [lab_d]
+grid:
+  architecture: [custom_cnn, custom_bilstm, custom_bigru, cnn_bilstm, transformer_encoder]
+  window: [48, 64]
+  overlap: [0.25, 0.5]
+  batch: [32]
+  lr: [0.001]
+  normalization: [standard]
+  balance: [none, weighted]
+  dropout: [0.1, 0.3]
+epochs: 8
+patience: 3
+scheduler_step: 4
+bootstrap: 200
+ablations:
+  acceleration_only: [acceleration]
+  rotation_only: [rotation]

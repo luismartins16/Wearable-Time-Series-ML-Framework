@@ -1,0 +1,13 @@
+schema_version: "1.0"
+variant_name: bigru_baseline
+architecture: custom_bigru
+description: Stacked recurrent baseline with temporal flattening.
+is_baseline: true
+reference_variant: null
+changed_factor: null
+parameters:
+  hidden_sizes: [256, 128]
+  num_layers: [1, 1]
+  classification_hidden_sizes: [64]
+  bidirectional: true
+  output_dropout: 0.2

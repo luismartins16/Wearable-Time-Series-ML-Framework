@@ -1,0 +1,13 @@
+schema_version: "1.0"
+variant_name: transformer_baseline
+architecture: transformer_encoder
+description: Academic Transformer baseline with embedding 256, 8 heads and 6 encoder layers.
+is_baseline: true
+reference_variant: null
+changed_factor: null
+parameters:
+  embedding_size: 256
+  feedforward_size: 256
+  num_heads: 8
+  num_layers: 6
+  classification_hidden_sizes: [64]
